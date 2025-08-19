@@ -5,7 +5,7 @@ This project was created for educational purposes as part of an Introduction to 
 
 ## Demo
 
-You can view the live website here: [GitHub Pages Link](https://USERNAME.github.io/REPO_NAME/)
+You can view the live website here: ---
 
 ## Features
 
@@ -20,9 +20,3 @@ You can view the live website here: [GitHub Pages Link](https://USERNAME.github.
 - HTML5
 - CSS3 (Grid and Flexbox)
 - JavaScript
-
-## Installation / Usage
-
-1. Clone the repository:
-```bash
-git clone https://github.com/USERNAME/REPO_NAME.git
