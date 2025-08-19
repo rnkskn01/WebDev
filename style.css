@@ -1,0 +1,216 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Century', sans-serif;
+}
+
+body {
+    background-color: #fff;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 40px;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    padding: 8px 12px;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: white;
+    color: black;
+    border-radius: 5px;
+}
+
+/* Mobile Navbar */
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-links.show {
+    right: 0;
+}
+
+/* Hero Section */
+.header {
+    background-image: url('https://images.pexels.com/photos/4825701/pexels-photo-4825701.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.hero-text {
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    margin-bottom: 0;
+}
+
+.hero-text h1 {
+    font-size: 64px;
+    font-weight: bold;
+}
+
+.subheading {
+    font-size: 24px;
+    margin-top: 10px;
+    font-weight: 300;
+    color: #f0f0f0;
+    letter-spacing: 1px;
+}
+
+.booking-form {
+    margin-top: 30px;
+    background: whitesmoke;
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: inline-block;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.booking-form label {
+    margin-right: 10px;
+    font-weight: bold;
+    color: black;
+}
+
+.booking-form input {
+    margin: 5px 10px 15px 0;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.booking-form button {
+    background-color: darkslategrey;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.booking-form button:hover {
+    background-color: black;
+}
+
+/* Sections */
+.section {
+    padding: 120px 20px 80px;
+    min-height: 100vh;
+    text-align: center;
+    background-color: #f7f7f7;
+}
+
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.section p {
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Location & Experience Galleries */
+.location-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.location img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.location img:hover {
+    transform: scale(1.05);
+}
+
+.experience-gallery {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.experience img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-text h1 { font-size: 36px; }
+    .subheading { font-size: 18px; }
+    .booking-form { width: 90%; }
+    .nav-links { 
+        flex-direction: column; 
+        position: fixed;
+        top: 60px;
+        right: -100%;
+        background-color: rgba(0,0,0,0.9);
+        width: 200px;
+        padding: 20px;
+        height: calc(100% - 60px);
+        transition: 0.3s;
+    }
+    .menu-toggle { display: block; }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 { font-size: 28px; }
+    .subheading { font-size: 16px; }
+    .location-gallery { grid-template-columns: 1fr; }
+    .experience-gallery { flex-direction: column; }
+}

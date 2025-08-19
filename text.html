@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌻 Nature's Treat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header" id="home">
+        <nav class="navbar">
+            <div class="logo">Nature's Treat</div>
+            <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#locations">Locations</a></li>
+                <li><a href="#experiences">Experiences</a></li>
+                <li><a href="#contact-us">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-text">
+            <h1>Kerkyra Nature Escape</h1>
+            <p class="subheading">Looking for the perfect escape?</p>
+            <div class="booking-form">
+                <form>
+                    <label for="checkin">Check-in:</label>
+                    <input type="date" id="checkin" name="checkin" required>
+
+                    <label for="checkout">Check-out:</label>
+                    <input type="date" id="checkout" name="checkout" required>
+
+                    <label for="guests">Guests:</label>
+                    <input type="number" id="guests" name="guests" min="1" value="1">
+
+                    <button type="submit">FIND ROOMS</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <section id="locations" class="section">
+        <h2>Our Locations</h2>
+        <p>Nature Escape offers accommodation in some of Corfu's most scenic locations</p>
+        <div class="location-gallery">
+            <div class="location">
+                <img src="https://media.istockphoto.com/id/1317276731/photo/romantic-glamping-site-at-night.jpg?b=1&s=612x612&w=0&k=20&c=KhL_Yql19AW3h6q86UontO3LYibNPFYg9T2iiDP8h9w=" alt="Peritheea">
+                <p>Peritheea</p>
+            </div>
+            <div class="location">
+                <img src="https://images.pexels.com/photos/26975772/pexels-photo-26975772.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Capo Dastri">
+                <p>Capo Dastri</p>
+            </div>
+            <div class="location">
+                <img src="https://images.pexels.com/photos/9211817/pexels-photo-9211817.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Leukes Forest Area">
+                <p>Leukes Forest Area</p>
+            </div>
+        </div>
+        <div class="location-subheading">
+            <p>From hiking to sunbathing and hidden gems — your perfect escape awaits.</p>
+        </div>
+    </section>
+
+    <section id="experiences" class="section">
+        <h2>Experiences</h2>
+        <p>From tranquil forest walks to beachside yoga, immerse yourself in the natural beauty of Corfu.</p>
+        <div class="experience-gallery">
+            <div class="experience"><img src="TRAVEL.png" alt="Travel Experience 1"></div>
+            <div class="experience"><img src="TRAVEL.png" alt="Travel Experience 2"></div>
+            <div class="experience"><img src="TRAVEL.png" alt="Travel Experience 3"></div>
+        </div>    
+    </section>
+
+    <section id="contact-us" class="section">
+        <h2>Contact details</h2>
+        <p>For queries on booking offers, travel details and business inquiries, please get in touch!</p>
+        <p>ERINKOSKINA@GMAIL.COM 📧</p>
+        <p>This website is a fictional project created solely for educational purposes as part of the Introduction to Web Development course with CFG.</p>
+    </section>
+
+    <script>
+        // Highlight current nav link on scroll
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-links a");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (pageYOffset >= sectionTop) current = section.getAttribute("id");
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) link.classList.add("active");
+            });
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-links');
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>
